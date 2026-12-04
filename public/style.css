@@ -32,6 +32,7 @@ button { cursor: pointer; }
 
 
 
+
 .auth-page {
   min-height: 100vh;
   min-height: 100svh;
@@ -48,10 +49,11 @@ button { cursor: pointer; }
       rgba(20, 40, 25, 0.35),
       rgba(20, 40, 25, 0.45)
     ),
-    url('/cover.jpg') center center / contain no-repeat;
+    url('cover.jpg') center center / cover no-repeat;
 
   background-color: var(--green-dark);
 }
+
 
 
 .auth-card {
