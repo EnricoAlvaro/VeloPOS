@@ -38,7 +38,7 @@ button { cursor: pointer; }
   
   background:
     linear-gradient(rgba(20, 40, 25, 0.45), rgba(20, 40, 25, 0.60)),
-    url('Cafe.jpg') center / cover no-repeat,
+    url('cover.jpg') center / cover no-repeat,
     var(--green-dark);
 }
 
