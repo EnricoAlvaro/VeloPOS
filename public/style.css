@@ -1,23 +1,20 @@
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
-/* =========================================================
-   1) THEME COLORS — change these to re-color the whole system
-   ========================================================= */
 :root {
-  --pine: #1f3a2b;        /* main dark green */
+  --pine: #1f3a2b;        
   --pine-2: #2d5240;
-  --moss: #5c8a4a;        /* buttons, links */
+  --moss: #5c8a4a;       
   --moss-soft: #e3ecd9;
-  --sun: #e8a93b;         /* warning / pending */
+  --sun: #e8a93b;        
   --sun-soft: #fcefd4;
-  --clay: #c4664a;        /* danger / low stock */
+  --clay: #c4664a;       
   --clay-soft: #f7e0d8;
   --lake: #4a86a8;
   --lake-soft: #dcebf3;
-  --paper: #fbf8f1;       /* page background */
+  --paper: #fbf8f1;     
   --paper-2: #f2ece0;
-  --line: #e4dccb;        /* borders */
-  --ink: #22302a;         /* main text */
+  --line: #e4dccb;      
+  --ink: #22302a;         
   --muted: #6f7c74;
   --radius: 18px;
   --head: 'Fraunces', Georgia, serif;
@@ -41,9 +38,6 @@ button { cursor: pointer; }
 .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 1.8px; margin: 0 0 10px; }
 .blue-text { color: var(--moss); }
 
-/* =========================================================
-   2) LOGIN / SIGN-UP — centered card over a landscape
-   ========================================================= */
 .auth-page {
   min-height: 100vh;
   position: relative;
@@ -139,9 +133,6 @@ button { cursor: pointer; }
   border-radius: 999px;
 }
 
-/* =========================================================
-   3) FORM CONTROLS & BUTTONS (used on every page)
-   ========================================================= */
 .field { display: flex; flex-direction: column; gap: 7px; margin-bottom: 17px; }
 .field label { font-size: 13px; font-weight: 600; color: var(--ink); }
 
@@ -198,9 +189,6 @@ button { cursor: pointer; }
 .form-message { font-size: 12px; color: var(--clay); min-height: 18px; text-align: center; margin: 8px 0 0; }
 .form-message.success { color: var(--moss); }
 
-/* =========================================================
-   4) APP SHELL — top navigation (no sidebar)
-   ========================================================= */
 .topnav {
   position: sticky;
   top: 0;
@@ -316,16 +304,12 @@ button { cursor: pointer; }
   white-space: nowrap;
 }
 
-/* The dashboard hero already shows the date, so hide the title row there */
 .app-shell:has(#dashboard:not(.hidden)) .page-title { display: none; }
 
 .page { max-width: 1280px; }
 .section-intro { margin: -10px 0 18px; }
 .section-intro h2 { display: none; }
 
-/* =========================================================
-   5) DASHBOARD — hero banner, quick actions, bento grid
-   ========================================================= */
 .hero {
   position: relative;
   overflow: hidden;
@@ -395,7 +379,6 @@ button { cursor: pointer; }
 .span-8 { grid-column: span 8; min-width: 0; }
 .span-4 { grid-column: span 4; min-width: 0; }
 
-/* timeline list (upcoming bookings + activity) */
 .timeline { list-style: none; margin: 0; padding: 0 0 0 22px; position: relative; }
 .timeline::before { content: ""; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
 .timeline li { position: relative; padding-bottom: 14px; }
@@ -420,7 +403,6 @@ button { cursor: pointer; }
 .timeline .timeline-empty { color: var(--muted); }
 .timeline .timeline-empty::before { display: none; }
 
-/* stock meters */
 .stock-list { list-style: none; margin: 0; padding: 0; }
 .stock-list li { padding: 8px 0; }
 .stock-list .timeline-empty { color: var(--muted); }
@@ -430,9 +412,6 @@ button { cursor: pointer; }
 .meter { height: 8px; border-radius: 999px; background: var(--paper-2); overflow: hidden; }
 .meter i { display: block; height: 100%; border-radius: 999px; }
 
-/* =========================================================
-   6) CARDS (all pages)
-   ========================================================= */
 .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
 
 .stat-card,
@@ -452,9 +431,7 @@ button { cursor: pointer; }
 .card-heading h3 { font: 700 17px var(--head); color: var(--ink); margin: 0; }
 .card-heading p { font-size: 12.5px; }
 
-/* =========================================================
-   7) FORMS & TABLES (Reservations, POS, Inventory, etc.)
-   ========================================================= */
+
 .form-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 16px; }
 .form-grid .field { margin-bottom: 14px; }
 .form-actions { grid-column: 1/-1; display: flex; gap: 8px; align-items: center; margin-top: 2px; }
@@ -538,9 +515,6 @@ tbody tr:last-child td { border-bottom: 0; }
   padding: 30px 15px 10px;
 }
 
-/* =========================================================
-   8) RESPONSIVE
-   ========================================================= */
 @media (max-width: 1100px) {
   .top-user-text { display: none; }
   .span-8, .span-4 { grid-column: span 12; }
