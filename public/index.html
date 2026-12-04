@@ -3,67 +3,104 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Integrated Management System</title>
+    <title>Khubli Cafe · Management System</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <section id="authPage" class="auth-page">
-        <div class="auth-side">
-           <div class="brand-mark"><img src="Khubli.jpg" alt="Khubli Cafe"></div>
-            <p class="eyebrow">CAMPING &amp; EVENTS GROUNDS</p>
-        <h1>Where good coffee meets the great outdoors.</h1>
-            <p>Run your cafe, bookings, and kitchen supplies from one easy system.</p>
-                <div class="auth-points"><span>✓ Event and camping bookings</span><span>✓ Daily sales and reports</span><span>✓ Vegetable and stock monitoring</span></div>
-        </div>
-        <div class="auth-content">
-            <form id="authForm" class="auth-card">
-                <p class="eyebrow blue-text">WELCOME</p>
-                <h2 id="authTitle">Create your account</h2>
-                <p id="authSubtitle" class="muted">Sign up to get started with the system.</p>
-                <div id="nameGroup" class="field"><label for="authName">Full name</label><input id="authName" type="text" placeholder="Enter your full name" autocomplete="name"></div>
-                <div class="field"><label for="authEmail">Email address</label><input id="authEmail" type="email" placeholder="name@example.com" autocomplete="email" required></div>
-                <div class="field"><label for="authPassword">Password</label><input id="authPassword" type="password" placeholder="At least 6 characters" minlength="6" autocomplete="new-password" required></div>
-                <p id="roleNote" class="small-note">The first account becomes the Owner. New accounts after that are Staff.</p>
-                <button id="authSubmit" class="primary-button full-button" type="submit">Create account</button>
-                <p class="auth-switch"><span id="switchText">Already have an account?</span> <button id="switchAuth" type="button" class="text-button">Sign in</button></p>
-                <p id="authMessage" class="form-message"></p>
-            </form>
-        </div>
+        <div class="auth-sun"></div>
+        <svg class="auth-scene" viewBox="0 0 1440 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+            <path d="M0 260 L220 120 L380 230 L560 90 L760 240 L940 130 L1120 250 L1290 150 L1440 230 V500 H0Z" fill="#b8c9a3"/>
+            <path d="M0 330 L180 230 L360 320 L520 220 L720 330 L900 240 L1100 340 L1280 250 L1440 320 V500 H0Z" fill="#7fa06b"/>
+            <path d="M0 400 Q360 340 720 390 T1440 380 V500 H0Z" fill="#4e7a4f"/>
+            <g fill="#2d5240"><path d="M120 420 l22 -70 l22 70z"/><path d="M160 425 l18 -55 l18 55z"/><path d="M1240 410 l24 -80 l24 80z"/><path d="M1285 418 l18 -58 l18 58z"/><path d="M1320 415 l20 -66 l20 66z"/></g>
+            <path d="M1040 430 l40 -60 l40 60z" fill="#e8a93b"/><path d="M1072 430 l8 -26 l8 26z" fill="#9a6a14"/>
+            <path d="M0 460 Q720 420 1440 460 V500 H0Z" fill="#1f3a2b"/>
+        </svg>
+
+        <form id="authForm" class="auth-card">
+            <div class="auth-logo"><img src="Khubli.jpg" alt="Khubli Cafe"></div>
+            <p class="auth-tag">Khubli Cafe · Camping &amp; Events Grounds</p>
+            <h2 id="authTitle">Create your account</h2>
+            <p id="authSubtitle" class="auth-sub">Sign up to get started with the system.</p>
+            <div id="nameGroup" class="field"><label for="authName">Full name</label><input id="authName" type="text" placeholder="Enter your full name" autocomplete="name"></div>
+            <div class="field"><label for="authEmail">Email address</label><input id="authEmail" type="email" placeholder="name@example.com" autocomplete="email" required></div>
+            <div class="field"><label for="authPassword">Password</label><input id="authPassword" type="password" placeholder="At least 6 characters" minlength="6" autocomplete="new-password" required></div>
+            <p id="roleNote" class="small-note">The first account becomes the Owner. New accounts after that are Staff.</p>
+            <button id="authSubmit" class="primary-button full-button" type="submit">Create account</button>
+            <p class="auth-switch"><span id="switchText">Already have an account?</span> <button id="switchAuth" type="button" class="text-button">Sign in</button></p>
+            <p id="authMessage" class="form-message"></p>
+            <div class="auth-chips"><span>⛺ Bookings</span><span>☕ Sales</span><span>🥬 Stock</span></div>
+        </form>
     </section>
 
     <div id="appPage" class="app-shell hidden">
-        <aside class="sidebar">
-            <div class="sidebar-brand"><div class="brand-mark small-mark"><img src="Khubli.jpg" alt="Khubli Cafe"></div><div><strong>Khubli Cafe</strong><span>Brew &amp; Bite</span></div></div>
-            <p class="nav-heading">MENU</p>
-            <nav class="side-nav">
-                <button class="nav-button active" data-page="dashboard"><span>▦</span> Dashboard</button>
-                <button class="nav-button" data-page="reservations"><span>▣</span> Reservations</button>
-                <button class="nav-button" data-page="sales"><span>₱</span> Sales / POS</button>
-                <button class="nav-button" data-page="inventory"><span>▤</span> Inventory</button>
-                <button class="nav-button" data-page="vegetables"><span>▧</span> Vegetable Inventory</button>
-                <button class="nav-button" data-page="reports"><span>▥</span> Reports</button>
-                <button class="nav-button owner-only" data-page="users"><span>♙</span> User Management</button>
-            </nav>
-            <div class="sidebar-bottom">
-                <p>
-                </p>
-                <div><button id="logoutButton" class="logout-button">↪ &nbsp; Sign out</button></div>
-        </aside>
+        <!-- TOP NAVIGATION (replaces the old sidebar) -->
+        <header class="topnav">
+            <div class="topnav-inner">
+                <div class="brand"><span class="brand-logo"><img src="Khubli.jpg" alt="Khubli Cafe"></span><span>Khubli Cafe</span></div>
+                <nav class="top-menu">
+                    <button class="nav-button active" data-page="dashboard">Home</button>
+                    <button class="nav-button" data-page="reservations">Reservations</button>
+                    <button class="nav-button" data-page="sales">Sales / POS</button>
+                    <button class="nav-button" data-page="inventory">Inventory</button>
+                    <button class="nav-button" data-page="vegetables">Vegetables</button>
+                    <button class="nav-button" data-page="reports">Reports</button>
+                    <button class="nav-button owner-only" data-page="users">Users</button>
+                </nav>
+                <div class="top-user">
+                    <div class="avatar" id="userInitial">U</div>
+                    <div class="top-user-text"><strong id="currentUser">User</strong><span id="currentRole">Staff</span></div>
+                    <button id="logoutButton" class="logout-button" title="Sign out">Sign out</button>
+                </div>
+            </div>
+        </header>
 
         <main class="main-area">
-            <header class="topbar"><div><p class="eyebrow blue-text">WORKSPACE</p><h1 id="pageHeading">Dashboard</h1></div><div class="top-user"><div class="avatar" id="userInitial">U</div><div><strong id="currentUser">User</strong><span id="currentRole">Staff</span></div></div></header>
+            <div class="page-title"><h1 id="pageHeading">Dashboard</h1><span class="today-label" id="todayLabel"></span></div>
             <div id="globalMessage" class="global-message"></div>
 
             <section id="dashboard" class="page">
-                <div class="welcome-row"><div><h2>Welcome back!</h2><p class="muted">Here's what's happening in your business today.</p></div><span class="today-label" id="todayLabel"></span></div>
-                <div class="stats-grid">
-                    <article class="stat-card"><div class="stat-icon purple">▣</div><p>Active reservations</p><h3 id="reservationCount">0</h3><span class="stat-foot">Confirmed bookings</span></article>
-                    <article class="stat-card"><div class="stat-icon green">₱</div><p>Sales today</p><h3 id="salesToday">₱0.00</h3><span class="stat-foot">Today's recorded sales</span></article>
-                    <article class="stat-card"><div class="stat-icon blue">▤</div><p>Inventory items</p><h3 id="inventoryCount">0</h3><span class="stat-foot">Different stock items</span></article>
-                    <article class="stat-card"><div class="stat-icon orange">!</div><p>Low stock alerts</p><h3 id="lowStockCount">0</h3><span class="stat-foot">Items needing attention</span></article>
-                
+                <!-- Hero banner with the 4 key numbers -->
+                <div class="hero">
+                    <svg class="hero-art" viewBox="0 0 400 200" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><path d="M0 200 L90 90 L160 150 L250 40 L330 130 L400 70 V200Z" fill="#fff"/><path d="M300 200 l20 -50 l20 50z M340 200 l16 -40 l16 40z" fill="#fff"/></svg>
+                    <div class="hero-text">
+                        <p class="hero-date" id="heroDate"></p>
+                        <h2 id="heroGreeting">Welcome back!</h2>
+                        <p id="heroSummary">Here's what's happening in your business today.</p>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="hero-stat"><span>Sales today</span><strong id="salesToday">₱0.00</strong></div>
+                        <div class="hero-stat"><span>Active bookings</span><strong id="reservationCount">0</strong></div>
+                        <div class="hero-stat"><span>Stock items</span><strong id="inventoryCount">0</strong></div>
+                        <div class="hero-stat alert"><span>Low stock</span><strong id="lowStockCount">0</strong></div>
+                    </div>
                 </div>
-                 <div id="salesCharts"></div><div class="content-card"><div class="card-heading"><div><h3>Recent activity</h3><p class="muted">Latest actions recorded in the system</p></div></div><ul id="activityList" class="activity-list"><li>No activity yet.</li></ul></div>
+
+                <!-- Quick actions -->
+                <div class="quick-actions">
+                    <button class="quick-link" data-page="sales"><span class="q-icon q-green">☕</span><span>New sale<small>Open the POS</small></span></button>
+                    <button class="quick-link" data-page="reservations"><span class="q-icon q-blue">⛺</span><span>Book a site<small>Camping or event</small></span></button>
+                    <button class="quick-link" data-page="vegetables"><span class="q-icon q-amber">🥬</span><span>Log vegetables<small>Deliveries &amp; usage</small></span></button>
+                    <button class="quick-link" data-page="reports"><span class="q-icon q-red">📄</span><span>Reports<small>Sales &amp; bookings</small></span></button>
+                </div>
+
+                <!-- Bento grid -->
+                <div class="bento">
+                    <div id="salesCharts" class="span-8"></div>
+                    <div class="content-card span-4">
+                        <div class="card-heading"><div><h3>Upcoming bookings</h3><p class="muted">Next confirmed reservations</p></div><button class="link-button quick-link-text" data-page="reservations">View all</button></div>
+                        <ul id="upcomingList" class="timeline"><li class="timeline-empty">No upcoming bookings.</li></ul>
+                    </div>
+                    <div class="content-card span-4">
+                        <div class="card-heading"><div><h3>Stock to watch</h3><p class="muted">Lowest items first</p></div><button class="link-button quick-link-text" data-page="inventory">Manage</button></div>
+                        <ul id="stockWatch" class="stock-list"><li class="timeline-empty">No inventory items yet.</li></ul>
+                    </div>
+                    <div class="content-card span-8">
+                        <div class="card-heading"><div><h3>Recent activity</h3><p class="muted">Latest actions recorded in the system</p></div></div>
+                        <ul id="activityList" class="timeline"><li>No activity yet.</li></ul>
+                    </div>
+                </div>
             </section>
 
             <section id="reservations" class="page hidden">
