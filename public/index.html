@@ -8,16 +8,6 @@
 </head>
 <body>
     <section id="authPage" class="auth-page">
-        <div class="auth-sun"></div>
-        <svg class="auth-scene" viewBox="0 0 1440 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-            <path d="M0 260 L220 120 L380 230 L560 90 L760 240 L940 130 L1120 250 L1290 150 L1440 230 V500 H0Z" fill="#b8c9a3"/>
-            <path d="M0 330 L180 230 L360 320 L520 220 L720 330 L900 240 L1100 340 L1280 250 L1440 320 V500 H0Z" fill="#7fa06b"/>
-            <path d="M0 400 Q360 340 720 390 T1440 380 V500 H0Z" fill="#4e7a4f"/>
-            <g fill="#2d5240"><path d="M120 420 l22 -70 l22 70z"/><path d="M160 425 l18 -55 l18 55z"/><path d="M1240 410 l24 -80 l24 80z"/><path d="M1285 418 l18 -58 l18 58z"/><path d="M1320 415 l20 -66 l20 66z"/></g>
-            <path d="M1040 430 l40 -60 l40 60z" fill="#e8a93b"/><path d="M1072 430 l8 -26 l8 26z" fill="#9a6a14"/>
-            <path d="M0 460 Q720 420 1440 460 V500 H0Z" fill="#1f3a2b"/>
-        </svg>
-
         <form id="authForm" class="auth-card">
             <div class="auth-logo"><img src="Khubli.jpg" alt="Khubli Cafe"></div>
             <p class="auth-tag">Khubli Cafe · Camping &amp; Events Grounds</p>
@@ -30,7 +20,6 @@
             <button id="authSubmit" class="primary-button full-button" type="submit">Create account</button>
             <p class="auth-switch"><span id="switchText">Already have an account?</span> <button id="switchAuth" type="button" class="text-button">Sign in</button></p>
             <p id="authMessage" class="form-message"></p>
-            <div class="auth-chips"><span>Bookings</span><span>Sales</span><span>Stock</span></div>
         </form>
     </section>
 
@@ -40,13 +29,13 @@
             <div class="topnav-inner">
                 <div class="brand"><span class="brand-logo"><img src="Khubli.jpg" alt="Khubli Cafe"></span><span>Khubli Cafe</span></div>
                 <nav class="top-menu">
-                    <button class="nav-button active" data-page="dashboard">Home</button>
+                    <button class="nav-button active" data-page="dashboard">Dashboard</button>
                     <button class="nav-button" data-page="reservations">Reservations</button>
                     <button class="nav-button" data-page="sales">Sales / POS</button>
                     <button class="nav-button" data-page="inventory">Inventory</button>
-                    <button class="nav-button" data-page="vegetables">Vegetables</button>
+                    <button class="nav-button" data-page="vegetables">Vegetable Inventory</button>
                     <button class="nav-button" data-page="reports">Reports</button>
-                    <button class="nav-button owner-only" data-page="users">Users</button>
+                    <button class="nav-button owner-only" data-page="users">User Management</button>
                 </nav>
                 <div class="top-user">
                     <div class="avatar" id="userInitial">U</div>
@@ -61,36 +50,29 @@
             <div id="globalMessage" class="global-message"></div>
 
             <section id="dashboard" class="page">
-                <!-- Hero banner with the 4 key numbers -->
-                <div class="hero">
-                    <svg class="hero-art" viewBox="0 0 400 200" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><path d="M0 200 L90 90 L160 150 L250 40 L330 130 L400 70 V200Z" fill="#fff"/><path d="M300 200 l20 -50 l20 50z M340 200 l16 -40 l16 40z" fill="#fff"/></svg>
-                    <div class="hero-text">
-                        <p class="hero-date" id="heroDate"></p>
-                        <h2 id="heroGreeting">Welcome back!</h2>
-                        <p id="heroSummary">Here's what's happening in your business today.</p>
+                <div class="stats-grid">
+                    <div class="stat-card"><p>Sales today</p><h3 id="salesToday">₱0.00</h3></div>
+                    <div class="stat-card"><p>Active reservations</p><h3 id="reservationCount">0</h3></div>
+                    <div class="stat-card"><p>Inventory items</p><h3 id="inventoryCount">0</h3></div>
+                    <div class="stat-card"><p>Low stock items</p><h3 id="lowStockCount" class="low-number">0</h3></div>
+                </div>
+
+                <div id="salesCharts"></div>
+
+                <div class="dash-grid">
+                    <div class="content-card">
+                        <div class="card-heading"><h3>Upcoming reservations</h3><button class="link-button quick-link-text" data-page="reservations">View all</button></div>
+                        <div class="table-wrap"><table><thead><tr><th>Date</th><th>Time</th><th>Customer</th><th>Guests</th><th>Payment</th></tr></thead><tbody id="upcomingRows"></tbody></table></div>
                     </div>
-                    <div class="hero-stats">
-                        <div class="hero-stat"><span>Sales today</span><strong id="salesToday">₱0.00</strong></div>
-                        <div class="hero-stat"><span>Active bookings</span><strong id="reservationCount">0</strong></div>
-                        <div class="hero-stat"><span>Stock items</span><strong id="inventoryCount">0</strong></div>
-                        <div class="hero-stat alert"><span>Low stock</span><strong id="lowStockCount">0</strong></div>
+                    <div class="content-card">
+                        <div class="card-heading"><h3>Stock levels</h3><button class="link-button quick-link-text" data-page="inventory">Manage</button></div>
+                        <div class="table-wrap"><table><thead><tr><th>Item</th><th>Qty</th><th>Status</th></tr></thead><tbody id="stockRows"></tbody></table></div>
                     </div>
                 </div>
 
-                <div class="bento">
-                    <div id="salesCharts" class="span-8"></div>
-                    <div class="content-card span-4">
-                        <div class="card-heading"><div><h3>Upcoming bookings</h3><p class="muted">Next confirmed reservations</p></div><button class="link-button quick-link-text" data-page="reservations">View all</button></div>
-                        <ul id="upcomingList" class="timeline"><li class="timeline-empty">No upcoming bookings.</li></ul>
-                    </div>
-                    <div class="content-card span-4">
-                        <div class="card-heading"><div><h3>Stock to watch</h3><p class="muted">Lowest items first</p></div><button class="link-button quick-link-text" data-page="inventory">Manage</button></div>
-                        <ul id="stockWatch" class="stock-list"><li class="timeline-empty">No inventory items yet.</li></ul>
-                    </div>
-                    <div class="content-card span-8">
-                        <div class="card-heading"><div><h3>Recent activity</h3><p class="muted">Latest actions recorded in the system</p></div></div>
-                        <ul id="activityList" class="timeline"><li>No activity yet.</li></ul>
-                    </div>
+                <div class="content-card">
+                    <div class="card-heading"><h3>Recent activity</h3></div>
+                    <div class="table-wrap"><table><thead><tr><th>Date &amp; time</th><th>Activity</th></tr></thead><tbody id="activityRows"></tbody></table></div>
                 </div>
             </section>
 
