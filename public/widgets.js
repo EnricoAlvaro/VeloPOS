@@ -18,38 +18,36 @@ function categoryOf(name) {
 
 (function () {
   const css = `
-  .vw-row{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin:0}
-  .vw-card{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:20px 22px;min-width:0}
-  .vw-card h3{margin:0 0 16px;font:700 17px 'Fraunces',Georgia,serif;color:var(--ink)}
-  .vw-bars{display:flex;align-items:flex-end;gap:10px;height:190px;padding-top:18px;
-    background:repeating-linear-gradient(to top,transparent 0 46px,#efe9dc 46px 47px)}
-  .vw-col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:11px;color:var(--muted);font-weight:600}
-  .vw-col b{font-size:10px;color:var(--ink);margin-bottom:4px;white-space:nowrap}
-  .vw-bar{width:70%;max-width:40px;min-height:4px;border-radius:8px 8px 3px 3px;background:var(--moss-soft);margin-bottom:8px}
-  .vw-col.vw-now{color:var(--pine)}
-  .vw-col.vw-now .vw-bar{background:var(--moss)}
-  .vw-cat{display:grid;grid-template-columns:70px 1fr 74px;gap:10px;align-items:center;margin:12px 0;font-size:12px}
-  .vw-track{background:var(--paper-2);border-radius:999px;height:22px;overflow:hidden}
-  .vw-fill{height:100%;min-width:34px;border-radius:999px;color:#fff;font-size:10px;font-weight:700;line-height:22px;padding-left:9px;box-sizing:border-box}
-  .vw-name{text-align:right;color:var(--muted);font-weight:600}
-  .vw-right{text-align:right;font-weight:700}
-  .vw-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;min-height:190px;color:var(--muted)}
-  .vw-empty i{width:90px;height:90px;border-radius:50%;border:12px solid var(--paper-2);margin-bottom:8px}
-  .vw-empty b{color:var(--ink)}
-  .vw-cal{margin-top:16px}
-  .vw-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-  .vw-head button{background:var(--paper-2);color:var(--pine);border:0;border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:600}
-  .vw-head button:hover{background:var(--moss-soft)}
-  .vw-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:12px}
-  .vw-grid > b{color:var(--muted);font-size:11px;padding-bottom:4px}
-  .vw-day{padding:10px 0;border-radius:10px;min-height:38px;background:var(--paper);font-weight:600}
-  .vw-out{color:#c3bba8;background:transparent}
-  .vw-confirmed{background:var(--moss-soft);color:var(--pine)}
-  .vw-pending{background:var(--sun-soft);color:#94640f}
-  .vw-conflict{background:var(--clay-soft);color:#9b3f27}
-  .vw-today{outline:2px solid var(--pine);outline-offset:-2px}
-  .vw-legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;font-size:12px;color:var(--muted)}
-  .vw-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  .vw-row{display:grid;grid-template-columns:3fr 2fr;gap:16px}
+  .vw-card{background:#fff;color:var(--text);border:1px solid var(--border);border-radius:8px;padding:18px;min-width:0}
+  .vw-card h3{margin:0 0 14px;font-size:15px;font-weight:700}
+  .vw-bars{display:flex;align-items:flex-end;gap:10px;height:180px;border-bottom:1px solid var(--border)}
+  .vw-col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:11px;color:var(--muted)}
+  .vw-col b{font-size:11px;font-weight:600;color:var(--text);margin-bottom:4px;white-space:nowrap}
+  .vw-bar{width:60%;max-width:36px;border-radius:3px 3px 0 0;background:#9fbf96}
+  .vw-col.vw-now .vw-bar{background:var(--green)}
+  .vw-days{display:flex;gap:10px;margin-top:6px}
+  .vw-days span{flex:1;text-align:center;font-size:12px;color:var(--muted)}
+  .vw-days span.vw-now{color:var(--text);font-weight:700}
+  .vw-cat{display:grid;grid-template-columns:70px 1fr 74px;gap:10px;align-items:center;margin:10px 0;font-size:13px}
+  .vw-track{background:#efede6;border-radius:3px;height:18px}
+  .vw-fill{height:100%;min-width:30px;border-radius:3px;color:#fff;font-size:11px;font-weight:600;line-height:18px;padding-left:6px;box-sizing:border-box}
+  .vw-name{text-align:right;color:var(--muted)}
+  .vw-right{text-align:right;font-weight:600}
+  .vw-empty{color:var(--muted);margin:0}
+  .vw-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .vw-head button{background:#fff;color:var(--text);border:1px solid var(--border);border-radius:5px;padding:5px 12px;cursor:pointer}
+  .vw-head button:hover{background:var(--bg)}
+  .vw-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:13px}
+  .vw-grid > b{color:var(--muted);font-size:12px;font-weight:600;padding-bottom:4px}
+  .vw-day{padding:9px 0;border-radius:4px;border:1px solid #ecE9e0}
+  .vw-out{color:#bbb;border-color:transparent}
+  .vw-confirmed{background:var(--green-light);color:var(--green);font-weight:600}
+  .vw-pending{background:var(--amber-light);color:var(--amber);font-weight:600}
+  .vw-conflict{background:var(--red-light);color:var(--red);font-weight:600}
+  .vw-today{border:2px solid var(--green)}
+  .vw-legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:12px;color:var(--muted)}
+  .vw-legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px}
   @media (max-width:760px){.vw-row{grid-template-columns:1fr}}`;
   document.head.insertAdjacentHTML('beforeend', `<style>${css}</style>`);
 
@@ -71,15 +69,15 @@ function categoryOf(name) {
     const cats = {};
     week.forEach(s => { const c = s.category || 'Other'; cats[c] = (cats[c] || 0) + Number(s.total); });
     const sum = Object.values(cats).reduce((a, b) => a + b, 0);
-    const colors = ['#5c8a4a,#7aa865', '#e8a93b,#f0c06a', '#4a86a8,#6fa3c2', '#c4664a,#d98a72', '#6f7c74,#97a39b'];
+    const colors = ['#2f5d3a,#2f5d3a', '#c08a2b,#c08a2b', '#3f6f8f,#3f6f8f', '#b23b2e,#b23b2e', '#7a7a72,#7a7a72'];
 
     el.innerHTML = `<div class="vw-row">
-      <div class="vw-card"><h3>Weekly Sales</h3><div class="vw-bars">${days.map((d, i) =>
+      <div class="vw-card"><h3>Sales this week</h3><div class="vw-bars">${days.map((d, i) =>
         `<div class="vw-col${key(d) === key(now) ? ' vw-now' : ''}" title="${peso(totals[i])}"><b>${totals[i] ? peso(totals[i]) : ''}</b><div class="vw-bar" style="height:${totals[i] / max * 75}%"></div>${d.toLocaleDateString('en-US', { weekday: 'short' })}</div>`).join('')}</div></div>
-      <div class="vw-card"><h3>Sales by Category (this week)</h3>${Object.entries(cats).sort((a, b) => b[1] - a[1]).map(([name, v], i) => {
+      <div class="vw-card"><h3>Sales by category (this week)</h3>${Object.entries(cats).sort((a, b) => b[1] - a[1]).map(([name, v], i) => {
         const pct = sum ? Math.round(v / sum * 100) : 0;
         return `<div class="vw-cat"><span class="vw-name">${esc(name)}</span><div class="vw-track"><div class="vw-fill" style="width:${pct}%;background:linear-gradient(90deg,${colors[i % 5]})">${pct}%</div></div><span class="vw-right">${peso(v)}</span></div>`;
-      }).join('') || '<div class="vw-empty"><i></i><b>No sales yet</b><span>Drinks, food and snacks will show here.</span></div>'}</div></div>`;
+      }).join('') || '<p class="vw-empty">No sales recorded this week.</p>'}</div></div>`;
   };
 
   // bookings: [{ date:'2026-11-08', payment:'Paid'|'Partial'|'Unpaid', status:'Confirmed'|'Cancelled' }]
@@ -103,14 +101,14 @@ function categoryOf(name) {
       grid += `<div class="vw-day${cls}" title="${list.length} booking(s)">${d.getDate()}</div>`;
     }
 
-    el.innerHTML = `<div class="vw-card vw-cal"><h3>Campground Reservation Calendar</h3>
+    el.innerHTML = `<div class="vw-card vw-cal"><h3>Reservation calendar</h3>
       <div class="vw-head"><button type="button" data-step="-1">‹ Prev</button>
       <strong>${month.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</strong>
       <button type="button" data-step="1">Next ›</button></div>
       <div class="vw-grid">${grid}</div>
-      <div class="vw-legend"><span><i style="background:var(--moss-soft);border:1px solid #c9dbb9"></i>Confirmed</span>
-      <span><i style="background:var(--clay-soft);border:1px solid #e9c3b6"></i>Occupied / conflict</span>
-      <span><i style="background:var(--sun-soft);border:1px solid #f0d9a6"></i>Pending</span></div></div>`;
+      <div class="vw-legend"><span><i style="background:var(--green-light)"></i>Confirmed</span>
+      <span><i style="background:var(--amber-light)"></i>Pending (unpaid)</span>
+      <span><i style="background:var(--red-light)"></i>Fully booked</span></div></div>`;
 
     el.querySelectorAll('[data-step]').forEach(btn => btn.onclick = () =>
       window.renderCalendar(el, el.bookings || bookings, { capacity, month: new Date(y, m + Number(btn.dataset.step), 1) }));
