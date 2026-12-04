@@ -42,31 +42,6 @@ button { cursor: pointer; }
   padding: 40px 16px;
 
   position: relative;
-  isolation: isolate;
-  overflow: hidden;
-
-  
-  background:
-    linear-gradient(
-      rgba(20, 40, 25, 0.35),
-      rgba(20, 40, 25, 0.45)
-    ),
-    url('/cover.jpg') center center / contain no-repeat;
-
-  background-color: var(--green-dark);
-}
-
-
-.auth-page {
-  min-height: 100vh;
-  min-height: 100svh;
-  width: 100%;
-
-  display: grid;
-  place-items: center;
-  padding: 40px 16px;
-
-  position: relative;
 
   background:
     linear-gradient(
