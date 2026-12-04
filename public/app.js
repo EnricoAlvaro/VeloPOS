@@ -55,10 +55,6 @@ function showApplication(user) {
         element.classList.toggle('hidden', user.role !== 'Owner');
     });
     $('todayLabel').textContent = new Date().toLocaleDateString('en-PH', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
-    $('heroDate').textContent = new Date().toLocaleDateString('en-PH', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
-    const hour = new Date().getHours();
-    const greeting = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
-    $('heroGreeting').textContent = `${greeting}, ${user.fullName.split(' ')[0]}`;
     openPage('dashboard');
 }
 
@@ -93,56 +89,35 @@ async function loadDashboard() {
     $('inventoryCount').textContent = data.inventoryItems;
     $('lowStockCount').textContent = data.lowStock;
 
-    // Hero summary sentence
+    // Upcoming confirmed reservations (today onwards, next 5)
     const now = new Date();
     const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-    const bookingsToday = reservations.filter((r) => r.status === 'Confirmed' && String(r.booking_date).slice(0, 10) === today).length;
-    const bookingText = bookingsToday === 1 ? '1 booking today' : `${bookingsToday} bookings today`;
-    const lowText = Number(data.lowStock) === 1 ? '1 item needs restocking' : `${data.lowStock} items need restocking`;
-    $('heroSummary').textContent = `${bookingText} · ${Number(data.lowStock) ? lowText : 'stock levels look good'}.`;
-
-    // Upcoming confirmed bookings (next 5)
     const upcoming = reservations
         .filter((r) => r.status === 'Confirmed' && String(r.booking_date).slice(0, 10) >= today)
         .sort((a, b) => (String(a.booking_date).slice(0, 10) + a.booking_time).localeCompare(String(b.booking_date).slice(0, 10) + b.booking_time))
         .slice(0, 5);
-    $('upcomingList').innerHTML = upcoming.length ? upcoming.map((r) => {
+    $('upcomingRows').innerHTML = upcoming.length ? upcoming.map((r) => {
         const date = new Date(String(r.booking_date).slice(0, 10) + 'T' + String(r.booking_time).slice(0, 5));
-        const dot = r.payment_status === 'Paid' ? '' : ' amber';
-        return `<li class="${dot}"><span class="t">${date.toLocaleDateString('en-PH', { weekday: 'short', month: 'short', day: 'numeric' })} · ${date.toLocaleTimeString('en-PH', { hour: 'numeric', minute: '2-digit' })}</span>
-            <b>${safe(r.customer_name)}</b><small>${r.guest_count} guest${r.guest_count == 1 ? '' : 's'} · ${safe(r.payment_status)}</small></li>`;
-    }).join('') : '<li class="timeline-empty">No upcoming bookings.</li>';
+        const paid = r.payment_status === 'Paid';
+        return `<tr><td>${date.toLocaleDateString('en-PH', { month: 'short', day: 'numeric', year: 'numeric' })}</td>
+            <td>${date.toLocaleTimeString('en-PH', { hour: 'numeric', minute: '2-digit' })}</td>
+            <td><strong>${safe(r.customer_name)}</strong></td><td>${r.guest_count}</td>
+            <td><span class="status ${paid ? 'good' : 'warn'}">${safe(r.payment_status)}</span></td></tr>`;
+    }).join('') : '<tr><td colspan="5" class="empty-row">No upcoming reservations.</td></tr>';
 
-    // Stock to watch (lowest compared with its low-stock level)
-    const watch = inventory
-        .map((i) => ({ ...i, ratio: Number(i.quantity) / Math.max(Number(i.low_stock_level), 1) }))
-        .sort((a, b) => a.ratio - b.ratio)
+    // Stock levels (lowest first)
+    const stock = [...inventory]
+        .sort((a, b) => Number(a.quantity) / Math.max(Number(a.low_stock_level), 1) - Number(b.quantity) / Math.max(Number(b.low_stock_level), 1))
         .slice(0, 5);
-    $('stockWatch').innerHTML = watch.length ? watch.map((i) => {
+    $('stockRows').innerHTML = stock.length ? stock.map((i) => {
         const low = Number(i.quantity) <= Number(i.low_stock_level);
-        const width = Math.min(100, Math.round(i.ratio * 50)); // full bar = 2x the low-stock level
-        const color = low ? 'var(--clay)' : (i.ratio < 1.5 ? 'var(--sun)' : 'var(--moss)');
-        return `<li><div class="stock-row"><span>${safe(i.item_name)}</span><small class="${low ? 'low' : ''}">${i.quantity} left${low ? ' · Low' : ''}</small></div>
-            <div class="meter"><i style="width:${Math.max(width, 4)}%;background:${color}"></i></div></li>`;
-    }).join('') : '<li class="timeline-empty">No inventory items yet.</li>';
+        return `<tr><td>${safe(i.item_name)}</td><td>${i.quantity}</td><td><span class="status ${low ? 'bad' : 'good'}">${low ? 'Low stock' : 'In stock'}</span></td></tr>`;
+    }).join('') : '<tr><td colspan="3" class="empty-row">No inventory items yet.</td></tr>';
 
-    // Activity timeline with "x min ago"
-    $('activityList').innerHTML = data.activities.length
-        ? data.activities.map((item) => {
-            const when = new Date(String(item.created_at).replace(' ', 'T'));
-            const out = /out/i.test(item.activity) ? ' amber' : '';
-            return `<li class="${out}"><span class="t">${when.toLocaleTimeString('en-PH', { hour: 'numeric', minute: '2-digit' })} · ${timeAgo(when)}</span><b>${safe(item.activity)}</b></li>`;
-        }).join('')
-        : '<li class="timeline-empty">No activity recorded yet.</li>';
-}
-
-function timeAgo(date) {
-    const minutes = Math.round((Date.now() - date.getTime()) / 60000);
-    if (minutes < 1) return 'just now';
-    if (minutes < 60) return `${minutes} min ago`;
-    const hours = Math.round(minutes / 60);
-    if (hours < 24) return `${hours} hr ago`;
-    return date.toLocaleDateString('en-PH', { month: 'short', day: 'numeric' });
+    // Recent activity
+    $('activityRows').innerHTML = data.activities.length
+        ? data.activities.map((item) => `<tr><td>${new Date(String(item.created_at).replace(' ', 'T')).toLocaleString('en-PH', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' })}</td><td>${safe(item.activity)}</td></tr>`).join('')
+        : '<tr><td colspan="2" class="empty-row">No activity recorded yet.</td></tr>';
 }
 
 async function loadReservations() {
