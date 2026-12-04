@@ -45,10 +45,15 @@ button { cursor: pointer; }
   display: grid;
   place-items: center;
   padding: 70px 16px 40px;
-  background: linear-gradient(180deg, #f7d9a8 0%, #f3e6cc 45%, var(--paper) 100%);
+ 
+  background:
+    linear-gradient(rgba(20, 45, 30, 0.35), rgba(20, 45, 30, 0.55)),  
+    url('cover.jpg') center / cover no-repeat,                       
+    #1f3a2b;                                                      
 }
 
 .auth-sun {
+  display: none; 
   position: absolute;
   top: 12%;
   right: 16%;
@@ -60,6 +65,7 @@ button { cursor: pointer; }
 }
 
 .auth-scene {
+  display: none; /* hidden: the photo replaces the drawn mountains */
   position: absolute;
   left: 0;
   bottom: 0;
