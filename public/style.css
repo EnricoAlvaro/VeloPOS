@@ -30,16 +30,26 @@ button { cursor: pointer; }
 .hidden { display: none !important; }
 .muted { color: var(--muted); margin: 4px 0 0; }
 
+
 .auth-page {
   min-height: 100vh;
+  min-height: 100svh;
+  width: 100%;
+
   display: grid;
   place-items: center;
   padding: 40px 16px;
-  
+
+  position: relative;
+
   background:
-    linear-gradient(rgba(20, 40, 25, 0.45), rgba(20, 40, 25, 0.60)),
-    url('cover.jpg') center / cover no-repeat,
-    var(--green-dark);
+    linear-gradient(
+      rgba(20, 40, 25, 0.45),
+      rgba(20, 40, 25, 0.60)
+    ),
+    url('cover.jpg') center center / 100% 100% no-repeat;
+
+  background-color: var(--green-dark);
 }
 
 .auth-card {
