@@ -30,8 +30,6 @@ button { cursor: pointer; }
 .hidden { display: none !important; }
 .muted { color: var(--muted); margin: 4px 0 0; }
 
-
-
 .auth-page {
   min-height: 100vh;
   min-height: 100svh;
@@ -42,34 +40,18 @@ button { cursor: pointer; }
   padding: 40px 16px;
 
   position: relative;
-  isolation: isolate;
-  overflow: hidden;
 
-  /* Show the COMPLETE original picture */
-  background:
+  background-image:
     linear-gradient(
-      rgba(20, 40, 25, 0.35),
-      rgba(20, 40, 25, 0.45)
+      rgba(20, 40, 25, 0.30),
+      rgba(20, 40, 25, 0.40)
     ),
-    url('/cover.jpg') center center / contain no-repeat;
+    url('/cover.jpg');
 
-  background-color: var(--green-dark);
+  background-position: center;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
 }
-
-/* Blurred background fills the empty spaces */
-.auth-page::before {
-  content: "";
-  position: absolute;
-  inset: -15px;
-  z-index: -1;
-
-  background: url('/cover.jpg') center center / cover no-repeat;
-
-  filter: blur(8px);
-  opacity: 0.65;
-  transform: scale(1.03);
-}
-
 
 .auth-card {
   width: 100%;
